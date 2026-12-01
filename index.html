@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C81016">
+  <title>BLACKOUT — Sigma Chi Semi-Formal</title>
+  <meta name="description" content="BLACKOUT — Sigma Chi Lambda Theta semi-formal. Reserve your ticket.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body class="grain">
+
+  <div class="strip" role="banner">
+    <span data-cfg="dateLabel">DECEMBER 5TH</span>
+    <span data-cfg="timeLabel">8PM</span>
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="crest" aria-hidden="true">ΣΧ</span>
+      <span class="brand-name">SIGMA CHI</span>
+      <span class="brand-chapter" data-cfg="chapter" data-upper>LAMBDA THETA</span>
+    </div>
+    <a class="admin-link" href="admin.html">ADMIN LOGIN</a>
+  </header>
+
+  <section class="hero rise">
+    <div class="side-crest" aria-hidden="true"><span class="crest">ΣΧ</span><span class="diamond"></span></div>
+    <div class="hero-title">
+      <h1 class="wordmark" data-cfg="name">BLACKOUT</h1>
+      <p class="subtitle" data-cfg="subtitle">SIGMA CHI — SEMI FORMAL</p>
+    </div>
+    <div class="side-crest" aria-hidden="true"><span class="crest">ΣΧ</span><span class="diamond"></span></div>
+  </section>
+
+  <main class="layout">
+    <section class="event-col" aria-label="Event details">
+      <figure class="photo reveal">
+        <img src="assets/bar.jpg" width="1021" height="667" alt="Inside Back to Brooklyn: a dark bar with hanging lights over a reflective counter">
+      </figure>
+      <div class="venue"><span class="diamond"></span><span data-cfg="venue" data-upper>BACK TO BROOKLYN</span><span class="diamond"></span></div>
+      <span class="address" data-cfg="address" data-upper>81 CLARENCE STREET, OTTAWA</span>
+      <div class="price">
+        <span class="price-num">$<span data-cfg="price">11</span></span>
+        <span class="price-unit">PER PERSON</span>
+      </div>
+      <div class="tags">
+        <span class="tag" data-cfg="dressCode">Semi-formal attire</span>
+        <span class="tag tag-red" data-cfg="ageRequirement">19+ ID REQUIRED</span>
+      </div>
+    </section>
+
+    <section class="panel rise" id="panel" aria-live="polite">
+
+      <!-- STEP 1: reserve -->
+      <form id="rsvp-form" novalidate>
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div class="panel-intro">
+            <h2>SECURE YOUR SPOT</h2>
+            <p>Reserve your ticket for <span data-cfg="name">BLACKOUT</span>.</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="name">FULL NAME</label>
+            <input class="input" id="name" name="name" type="text" autocomplete="name" maxlength="80" required>
+          </div>
+
+          <div class="field">
+            <label class="label" for="email">EMAIL ADDRESS</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>
+          </div>
+
+          <button type="button" class="date-toggle" id="date-toggle" aria-pressed="false" aria-controls="date-box">
+            <span id="date-toggle-text">BRING A DATE</span>
+            <span class="plus" id="date-toggle-icon" aria-hidden="true">+</span>
+          </button>
+
+          <div class="date-box" id="date-box" hidden>
+            <label class="label" for="dateName">YOUR DATE'S FULL NAME</label>
+            <input class="input" id="dateName" name="dateName" type="text" maxlength="80" autocomplete="off">
+            <span class="fineprint">Your date's ticket is added to your total.</span>
+          </div>
+
+          <div class="total">
+            <span class="total-label" id="ticket-label">1 TICKET</span>
+            <span class="total-num" id="total">$11.00</span>
+          </div>
+
+          <p class="error" id="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn" id="submit-btn">RESERVE MY TICKET</button>
+          <p class="fineprint">Reserving holds your spot. Your ticket is confirmed once the Quaestor receives your e-Transfer.</p>
+        </div>
+      </form>
+
+      <!-- STEP 2: pay -->
+      <div id="pay-step" hidden>
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span class="status-chip">SPOT RESERVED — PAYMENT PENDING</span>
+            <h2 tabindex="-1" id="pay-heading">COMPLETE YOUR PAYMENT</h2>
+          </div>
+
+          <div class="amount">
+            <span class="label muted">AMOUNT DUE · <span id="pay-tickets">1 TICKET</span></span>
+            <span class="amount-num" id="pay-amount">$11.00</span>
+          </div>
+
+          <div class="recipient">
+            <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+              <span class="label muted">SEND E-TRANSFER TO</span>
+              <span class="recipient-email" data-cfg="paymentEmail">quaestor.lambdatheta@gmail.com</span>
+            </div>
+            <button type="button" class="btn-ghost" id="copy-btn">COPY</button>
+          </div>
+
+          <ol class="steps">
+            <li><span class="n">01</span><span>Open your banking app and choose <b>Interac e-Transfer</b>.</span></li>
+            <li><span class="n">02</span><span>Add <b data-cfg="paymentEmail">quaestor.lambdatheta@gmail.com</b> as the recipient.</span></li>
+            <li><span class="n">03</span><span>Send <b id="pay-amount-inline">$11.00</b> (<span id="pay-tickets-lower">1 ticket</span>).</span></li>
+            <li><span class="n">04</span><span>In the message, write <b id="pay-ref">BLACKOUT – Your Name</b> so we can match your payment.</span></li>
+          </ol>
+
+          <button type="button" class="link-btn" id="change-btn" style="align-self:flex-start">← CHANGE MY RSVP</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="strip">
+      <span class="crest" aria-hidden="true">ΣΧ</span>
+      <span data-cfg="ageRequirement">19+ ID REQUIRED</span>
+      <span class="crest" aria-hidden="true">ΣΧ</span>
+    </div>
+    <div class="footer-sub">
+      <span><span data-cfg="chapter">Lambda Theta</span> Chapter · <span data-cfg="school">University of Ottawa</span></span>
+      <span class="motto">In Hoc Signo Vinces</span>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
